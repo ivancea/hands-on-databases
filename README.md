@@ -9,6 +9,8 @@ Each task is self-contained and focuses on a specific database concept.
 Feel free to copy implementations or code between the tasks as needed.
 And don't hesitate to throw away the code and start from scratch when starting a new task.
 
+See the [Task Overview](docs/tasks.md) for the available exercises and what you'll learn.
+
 ## Quick Start
 
 ### Setup

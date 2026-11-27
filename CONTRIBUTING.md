@@ -59,3 +59,10 @@ Run your task using the provided scripts:
 ```sh
 ./run.sh -t XX -a action-name
 ```
+
+### 6. Update Documentation
+
+Add or update the task's entry in the [Task Overview](docs/tasks.md).
+
+Include a short description, concepts practised, and a link to the exercise source. Focus on the new contents,
+without duplicating CLI help and hints.
