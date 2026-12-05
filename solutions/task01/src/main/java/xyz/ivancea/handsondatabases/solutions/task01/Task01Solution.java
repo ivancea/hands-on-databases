@@ -1,10 +1,11 @@
 package xyz.ivancea.handsondatabases.solutions.task01;
 
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import java.nio.ByteBuffer;
 import xyz.ivancea.handsondatabases.shared.Task;
 import xyz.ivancea.handsondatabases.shared.helpers.FileHelper;
+
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
 
 public class Task01Solution extends Task {
     private static final String FILE_NAME = "number.txt";
@@ -14,14 +15,8 @@ public class Task01Solution extends Task {
     }
 
     public void store(int number) {
-        if (fileHelper.exists(FILE_NAME)) {
-            fileHelper.delete(FILE_NAME);
-        }
-        fileHelper.create(FILE_NAME);
-
-        try (var file = fileHelper.open(FILE_NAME)) {
-            ByteBuffer buffer = ByteBuffer.wrap(String.valueOf(number).getBytes());
-            file.write(buffer);
+        try (var writer = new OutputStreamWriter(fileHelper.write(FILE_NAME))) {
+            writer.write(String.valueOf(number));
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -32,8 +27,8 @@ public class Task01Solution extends Task {
             return null;
         }
 
-        try (var inputStream = new BufferedInputStream(fileHelper.read(FILE_NAME))) {
-            String string = new String(inputStream.readAllBytes());
+        try (var reader = new InputStreamReader(fileHelper.read(FILE_NAME))) {
+            String string = reader.readAllAsString();
             return Integer.parseInt(string);
         } catch (IOException e) {
             throw new RuntimeException(e);

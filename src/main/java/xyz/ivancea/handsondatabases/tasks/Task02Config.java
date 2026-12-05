@@ -7,6 +7,7 @@ import xyz.ivancea.handsondatabases.shared.CliAction;
 import xyz.ivancea.handsondatabases.shared.TaskConfig;
 import xyz.ivancea.handsondatabases.shared.helpers.FileHelper;
 import xyz.ivancea.handsondatabases.shared.tasks.task02.Task02Operations;
+import xyz.ivancea.handsondatabases.solutions.task02.Task02SolutionAdapter;
 import xyz.ivancea.handsondatabases.tasks.task02.Task02;
 
 public class Task02Config implements TaskConfig<Task02Operations> {
@@ -33,7 +34,7 @@ public class Task02Config implements TaskConfig<Task02Operations> {
 
     @Override
     public Task02Operations getSolution(FileHelper fileHelper) {
-        throw new UnsupportedOperationException("Task 2 solution is not implemented yet");
+        return new Task02SolutionAdapter(fileHelper);
     }
 
     @Override
