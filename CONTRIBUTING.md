@@ -14,15 +14,38 @@ This will automatically format all Java files according to the project's style r
 
 ## Adding a New Task
 
+Run `./scaffold` (`.\scaffold.bat` on Windows) to create an exercise. Press Enter
+to accept the next task number or leave the title blank. A blank title uses
+`Task XX` in the CLI; you can change it later in `TaskXXConfig.displayName()`.
+
+You can also specify the options directly:
+
+```sh
+./gradlew scaffoldTask -PtaskId=3 -Ptitle="Store and read a key-value pair"
+```
+
+The scaffold includes a placeholder `test()` operation in `Task03Operations`,
+an exercise stub in `Task03`, and a `test` CLI action in `Task03Config`. You can
+generate a solution immediately or replace the example with your own operations first:
+
+```sh
+./gradlew scaffoldSolution -PtaskId=3
+```
+
+This generates unimplemented solution methods and wires them into `--solution`.
+On Windows, use `gradlew.bat` in place of `./gradlew` to run either command directly.
+
+### Adding a task manually
+
 To add a new task to the project, follow these steps:
 
-### 1. Create a New Module (Recommended)
+#### 1. Create a New Module
 
 Copy an existing task module (e.g., `tasks/task01/`) and rename it to `tasks/taskXX/`.
 
 Don't forget to add the new module to [settings.gradle.kts](settings.gradle.kts), and rename all its files and packages.
 
-### 2. Create the Task Class
+#### 2. Create the Task Class
 
 Create the task implementation class with empty methods that the user will implement:
 
@@ -43,16 +66,16 @@ public class TaskXX extends Task {
 }
 ```
 
-### 3. Create the CLI Config Class
+#### 3. Create the CLI Config Class
 
 Create a configuration class in `src/main/java/xyz/ivancea/handsondatabases/tasks/` to define the task's CLI commands.
 See [Task01Config.java](src/main/java/xyz/ivancea/handsondatabases/tasks/Task01Config.java) for an example.
 
-### 4. Register the Task
+#### 4. Register the Task
 
 Add your new task configuration to the `TasksRegistry` class in [TasksRegistry.java](src/main/java/xyz/ivancea/handsondatabases/TasksRegistry.java).
 
-### 5. Test Your Task
+#### 5. Test Your Task
 
 Run your task using the provided scripts:
 
@@ -60,7 +83,7 @@ Run your task using the provided scripts:
 ./run.sh -t XX -a action-name
 ```
 
-### 6. Update Documentation
+#### 6. Update Documentation
 
 Add or update the task's entry in the [Task Overview](docs/tasks.md).
 

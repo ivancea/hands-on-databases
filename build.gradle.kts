@@ -55,3 +55,26 @@ dependencies {
             implementation(project(implementationProject.path))
         }
 }
+
+fun registerScaffoldTask(name: String, mode: String, help: String) {
+    val taskId = providers.gradleProperty("taskId")
+    val title = providers.gradleProperty("title")
+    val launcher = javaToolchains.launcherFor(java.toolchain)
+    val source = layout.projectDirectory.file("gradle/Scaffold.java").asFile
+
+    tasks.register<JavaExec>(name) {
+        group = "development"
+        description = help
+        javaLauncher.set(launcher)
+        mainClass.set(source.absolutePath)
+        args(mode, taskId.getOrElse(""), title.getOrElse(""))
+
+        if (mode == "task" && taskId.getOrElse("").isBlank()) {
+            notCompatibleWithConfigurationCache("Reads scaffold options from standard input")
+            standardInput = System.`in`
+        }
+    }
+}
+
+registerScaffoldTask("scaffoldTask", "task", "Creates an exercise, its operations interface, and CLI configuration.")
+registerScaffoldTask("scaffoldSolution", "solution", "Creates a reference solution from the exercise's operations interface.")
