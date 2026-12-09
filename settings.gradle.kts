@@ -13,9 +13,9 @@ dependencyResolutionManagement {
 
 include("shared")
 include("tasks:task00")
-include("tasks:task02")
+include("tasks:task01")
 include("solutions:task00")
-include("solutions:task02")
+include("solutions:task01")
 include("tests:shared")
 include("tests:task00")
-include("tests:task02")
+include("tests:task01")

@@ -48,7 +48,7 @@ To add a new task to the project, follow these steps:
 
 #### 1. Create a New Module
 
-Copy an existing exercise module (e.g., `tasks/task02/`) and rename it to `tasks/taskXX/`.
+Copy an existing exercise module (e.g., `tasks/task01/`) and rename it to `tasks/taskXX/`.
 
 Don't forget to add the new module to [settings.gradle.kts](settings.gradle.kts), and rename all its files and packages.
 

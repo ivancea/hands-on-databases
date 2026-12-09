@@ -1,4 +1,4 @@
-// This build file configures all task subprojects (task00, task02, etc.)
+// This build file configures all task subprojects (task00, task01, etc.)
 // It automatically applies shared dependencies and common configuration
 
 subprojects {

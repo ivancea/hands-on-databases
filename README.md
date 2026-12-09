@@ -25,7 +25,7 @@ The Gradle wrapper downloads Gradle, Java 25, and all project dependencies autom
 Start with [Task 00, the worked example](docs/task00.md). Its
 [completed implementation](tasks/task00/src/main/java/xyz/ivancea/handsondatabases/tasks/task00/Task00.java)
 shows how to use `FileHelper`, try operations in the CLI, and run the contract tests
-before you tackle an exercise yourself.
+before you tackle [Task 01, the first unsolved exercise](docs/task01.md).
 
 Use the provided scripts to run the CLI:
 
@@ -48,11 +48,11 @@ Use the provided scripts to run the CLI:
 # Run the worked example's contract tests
 ./run.sh --test --task 0
 
-# Try Task 02's reference solution
-./run.sh -t 2 -a store -d "1,2,3" --solution
+# Try Task 01's reference solution
+./run.sh -t 1 -a store -d "1,2,3" --solution
 
-# Test your Task 02 implementation against the task contract
-./run.sh --test --task 2
+# Test your Task 01 implementation against the task contract
+./run.sh --test --task 1
 ```
 
 Exercise and solution data are kept separately under `data/exercise/taskXX/` and `data/solution/taskXX/`.
@@ -61,10 +61,10 @@ Exercise and solution data are kept separately under `data/exercise/taskXX/` and
 
 Track your progress as you complete each task:
 
-| Task    | Status                                                                                                                                 | Description                         |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| [Task 00](docs/task00.md) | Worked example | Store and read a single number |
-| Task 02 | ![Task02](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/ivancea/hands-on-databases/gh-badges/task02-main.json) | Store and read an array of integers |
+| Task | Status | Description |
+| --- | --- | --- |
+| [Task 00](docs/task00.md) | ![Task00](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/ivancea/hands-on-databases/gh-badges/task00-main.json) | Store and read a single number (worked example) |
+| [Task 01](docs/task01.md) | ![Task01](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/ivancea/hands-on-databases/gh-badges/task01-main.json) | Store and read an array of integers |
 
 ### Badge Legend
 
