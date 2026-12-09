@@ -23,8 +23,18 @@ public class Task02Config implements TaskConfig<Task02Operations> {
     }
 
     @Override
+    public String description() {
+        return "Store several integers in a file, read them back, and append more without losing existing values.";
+    }
+
+    @Override
+    public String learningGoals() {
+        return "Representing a collection in a file and appending data.";
+    }
+
+    @Override
     public List<String> tips() {
-        return List.of("Use \"fileHelper.write(fileName, StandardOpenOption.APPEND)\" to append data to the end of the file");
+        return List.of("Use `fileHelper.write(fileName, StandardOpenOption.APPEND)` to append data to the end of the file");
     }
 
     @Override

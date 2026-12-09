@@ -148,6 +148,11 @@ public class CliHandler {
 
     private void printTaskHelp(TaskConfig<?> task) {
         System.out.println("Task: id=" + task.id() + " " + task.displayName());
+        String description = task.description();
+        if (!description.isBlank()) {
+            System.out.println(description);
+        }
+        System.out.println();
         System.out.println("Available actions:");
         for (CliAction<?> a : task.actions()) {
             System.out.println("  " + a.name() + " - " + a.description());

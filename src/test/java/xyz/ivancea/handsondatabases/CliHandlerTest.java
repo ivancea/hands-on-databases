@@ -56,12 +56,15 @@ public class CliHandlerTest {
                 "--task " + TestTaskConfig.TASK_ID,
                 """
                     Task: id=%d %s
+                    %s
+
                     Available actions:
                       %s - %s
                       %s - %s
                     """.formatted(
                     TestTaskConfig.TASK_ID,
                     TestTaskConfig.TASK_DISPLAY_NAME,
+                    TestTaskConfig.TASK_DESCRIPTION,
                     TestTaskConfig.ACTION_1_NAME,
                     TestTaskConfig.ACTION_1_DESCRIPTION,
                     TestTaskConfig.ACTION_2_NAME,
@@ -72,12 +75,15 @@ public class CliHandlerTest {
                 "--task " + TestTaskConfig.TASK_ID,
                 """
                     Task: id=%d %s
+                    %s
+
                     Available actions:
                       %s - %s
                       %s - %s
                     """.formatted(
                     TestTaskConfig.TASK_ID,
                     TestTaskConfig.TASK_DISPLAY_NAME,
+                    TestTaskConfig.TASK_DESCRIPTION,
                     TestTaskConfig.ACTION_1_NAME,
                     TestTaskConfig.ACTION_1_DESCRIPTION,
                     TestTaskConfig.ACTION_2_NAME,
@@ -102,6 +108,8 @@ public class CliHandlerTest {
                 """
                     Unknown action for task '%d': doesnotexist
                     Task: id=%d %s
+                    %s
+
                     Available actions:
                       %s - %s
                       %s - %s
@@ -109,6 +117,7 @@ public class CliHandlerTest {
                     TestTaskConfig.TASK_ID,
                     TestTaskConfig.TASK_ID,
                     TestTaskConfig.TASK_DISPLAY_NAME,
+                    TestTaskConfig.TASK_DESCRIPTION,
                     TestTaskConfig.ACTION_1_NAME,
                     TestTaskConfig.ACTION_1_DESCRIPTION,
                     TestTaskConfig.ACTION_2_NAME,

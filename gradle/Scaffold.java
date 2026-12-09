@@ -157,6 +157,16 @@ class Scaffold {
                 }
 
                 @Override
+                public String description() {
+                    return "";
+                }
+
+                @Override
+                public String learningGoals() {
+                    return "";
+                }
+
+                @Override
                 public List<String> tips() {
                     return List.of();
                 }

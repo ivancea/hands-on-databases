@@ -78,3 +78,11 @@ fun registerScaffoldTask(name: String, mode: String, help: String) {
 
 registerScaffoldTask("scaffoldTask", "task", "Creates an exercise, its operations interface, and CLI configuration.")
 registerScaffoldTask("scaffoldSolution", "solution", "Creates a reference solution from the exercise's operations interface.")
+
+tasks.register<JavaExec>("generateTaskDocs") {
+    group = "documentation"
+    description = "Generates the task index and individual task pages from TasksRegistry."
+    mainClass.set("xyz.ivancea.handsondatabases.TaskDocsGenerator")
+    classpath = sourceSets.main.get().runtimeClasspath
+    args(layout.projectDirectory.dir("docs").asFile.absolutePath)
+}

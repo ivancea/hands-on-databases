@@ -8,6 +8,10 @@ public interface TaskConfig<T> {
 
     String displayName();
 
+    String description();
+
+    String learningGoals();
+
     T getTask(FileHelper fileHelper);
 
     T getSolution(FileHelper fileHelper);

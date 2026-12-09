@@ -1,0 +1,31 @@
+name: Check Task Documentation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-task-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: temurin
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Regenerate task documentation
+        run: ./gradlew generateTaskDocs
+      - name: Check that generated docs are committed
+        run: |
+          changes=$(git status --porcelain --untracked-files=all -- docs/)
+          if [ -n "$changes" ]; then
+            echo "::error::Task documentation is out of date. Run ./gradlew generateTaskDocs and commit the changes."
+            printf '%s\n' "$changes"
+            git diff -- docs/
+            exit 1
+          fi

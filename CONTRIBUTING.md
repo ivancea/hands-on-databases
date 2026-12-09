@@ -35,6 +35,13 @@ generate a solution immediately or replace the example with your own operations 
 This generates unimplemented solution methods and wires them into `--solution`.
 On Windows, use `gradlew.bat` in place of `./gradlew` to run either command directly.
 
+### Task documentation
+
+Edit the title, description, learning goals, actions, and hints in `TaskXXConfig`.
+Run `./gradlew generateTaskDocs` and commit the resulting index and task pages
+under [`docs/`](docs/tasks.md). CI checks that the committed pages match the
+generated output.
+
 ### Adding a task manually
 
 To add a new task to the project, follow these steps:
@@ -85,7 +92,5 @@ Run your task using the provided scripts:
 
 #### 6. Update Documentation
 
-Add or update the task's entry in the [Task Overview](docs/tasks.md).
-
-Include a short description, concepts practised, and a link to the exercise source. Focus on the new contents,
-without duplicating CLI help and hints.
+Fill in the description, learning goals, and hints in the task configuration,
+then regenerate the [Task Overview and task pages](docs/tasks.md) as described above.

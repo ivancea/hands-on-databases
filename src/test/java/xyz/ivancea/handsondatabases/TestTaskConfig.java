@@ -15,6 +15,7 @@ public record TestTaskConfig(BiConsumer<String, String> actionConsumer, BiConsum
         TaskConfig<Object> {
     public static final int TASK_ID = 111222333;
     public static final String TASK_DISPLAY_NAME = "Test Task";
+    public static final String TASK_DESCRIPTION = "Description of the test task.";
 
     public static final String ACTION_1_NAME = "action1";
     public static final String ACTION_1_DESCRIPTION = "Action one";
@@ -37,6 +38,16 @@ public record TestTaskConfig(BiConsumer<String, String> actionConsumer, BiConsum
     @Override
     public String displayName() {
         return TASK_DISPLAY_NAME;
+    }
+
+    @Override
+    public String description() {
+        return TASK_DESCRIPTION;
+    }
+
+    @Override
+    public String learningGoals() {
+        return "";
     }
 
     @Override
