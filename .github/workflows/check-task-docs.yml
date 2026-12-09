@@ -12,12 +12,15 @@ jobs:
   check-task-docs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           java-version: '25'
           distribution: temurin
-      - uses: gradle/actions/setup-gradle@v4
+          cache: gradle
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-disabled: true
       - name: Regenerate task documentation
         run: ./gradlew generateTaskDocs
       - name: Check that generated docs are committed

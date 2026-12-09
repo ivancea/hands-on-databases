@@ -14,7 +14,7 @@ jobs:
     outputs:
       task_ids: ${{ steps.parse.outputs.task_ids }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Parse settings.gradle.kts for task modules
         id: parse
@@ -36,17 +36,19 @@ jobs:
       fail-fast: false
     
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       
       - name: Set up JDK 25
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           java-version: '25'
           distribution: 'temurin'
           cache: 'gradle'
       
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-disabled: true
       
       - name: Make gradlew executable
         run: chmod +x gradlew
@@ -147,7 +149,7 @@ jobs:
       
       - name: Upload badge artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: badge-${{ matrix.task_id }}-${{ github.ref_name }}
           path: badge-data/${{ matrix.task_id }}-${{ github.ref_name }}.json
@@ -159,7 +161,7 @@ jobs:
     if: always()
     
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       
@@ -211,7 +213,7 @@ jobs:
           git checkout gh-badges
       
       - name: Download all badge artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: badge-*
           path: badges
