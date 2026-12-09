@@ -10,14 +10,14 @@
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/shared" />
             <option value="$PROJECT_DIR$/solutions" />
-            <option value="$PROJECT_DIR$/solutions/task01" />
+            <option value="$PROJECT_DIR$/solutions/task00" />
             <option value="$PROJECT_DIR$/solutions/task02" />
             <option value="$PROJECT_DIR$/tasks" />
-            <option value="$PROJECT_DIR$/tasks/task01" />
+            <option value="$PROJECT_DIR$/tasks/task00" />
             <option value="$PROJECT_DIR$/tasks/task02" />
             <option value="$PROJECT_DIR$/tests" />
             <option value="$PROJECT_DIR$/tests/shared" />
-            <option value="$PROJECT_DIR$/tests/task01" />
+            <option value="$PROJECT_DIR$/tests/task00" />
             <option value="$PROJECT_DIR$/tests/task02" />
           </set>
         </option>

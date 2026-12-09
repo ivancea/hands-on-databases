@@ -48,7 +48,7 @@ To add a new task to the project, follow these steps:
 
 #### 1. Create a New Module
 
-Copy an existing task module (e.g., `tasks/task01/`) and rename it to `tasks/taskXX/`.
+Copy an existing exercise module (e.g., `tasks/task02/`) and rename it to `tasks/taskXX/`.
 
 Don't forget to add the new module to [settings.gradle.kts](settings.gradle.kts), and rename all its files and packages.
 
@@ -76,7 +76,7 @@ public class TaskXX extends Task {
 #### 3. Create the CLI Config Class
 
 Create a configuration class in `src/main/java/xyz/ivancea/handsondatabases/tasks/` to define the task's CLI commands.
-See [Task01Config.java](src/main/java/xyz/ivancea/handsondatabases/tasks/Task01Config.java) for an example.
+See [Task00Config.java](src/main/java/xyz/ivancea/handsondatabases/tasks/Task00Config.java) for an example.
 
 #### 4. Register the Task
 

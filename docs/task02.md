@@ -21,6 +21,20 @@ Store several integers in a file, read them back, and append more without losing
 <details>
 <summary>Hint 1</summary>
 
-Use `fileHelper.write(fileName, StandardOpenOption.APPEND)` to append data to the end of the file
+Check the methods and Javadoc in `FileHelper.java` to see how to read and write files in your task's storage directory.
+
+</details>
+
+<details>
+<summary>Hint 2</summary>
+
+Use `fileHelper.write(fileName, StandardOpenOption.APPEND)` to append without overwriting existing data.
+
+</details>
+
+<details>
+<summary>Hint 3</summary>
+
+If the file might not exist yet, pass `CREATE` as another argument: `fileHelper.write(fileName, StandardOpenOption.CREATE, StandardOpenOption.APPEND)`.
 
 </details>

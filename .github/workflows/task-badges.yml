@@ -20,7 +20,7 @@ jobs:
         id: parse
         run: |
           # Extract task module names from settings.gradle.kts
-          # Example: include("tasks:task01") -> task01
+          # Example: include("tasks:task00") -> task00
           TASKS=$(grep 'include("tasks:task' settings.gradle.kts | \
                   sed -E 's/.*include\("tasks:(task[0-9]+)"\).*/\1/' | \
                   jq -R -s -c 'split("\n")[:-1]')
@@ -193,7 +193,7 @@ jobs:
           ## File Naming Convention
           
           - \`taskXX-BRANCH.json\` - Badge data for each task on specific branch
-            - Example: \`task01-main.json\` - Task01 badge for main branch
+            - Example: \`task00-main.json\` - Task00 badge for main branch
           
           ## Badge States
           

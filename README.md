@@ -22,6 +22,11 @@ The Gradle wrapper downloads Gradle, Java 25, and all project dependencies autom
 
 ### Running the Application
 
+Start with [Task 00, the worked example](docs/task00.md). Its
+[completed implementation](tasks/task00/src/main/java/xyz/ivancea/handsondatabases/tasks/task00/Task00.java)
+shows how to use `FileHelper`, try operations in the CLI, and run the contract tests
+before you tackle an exercise yourself.
+
 Use the provided scripts to run the CLI:
 
 - Linux and macOS: `./run.sh`
@@ -31,23 +36,23 @@ Use the provided scripts to run the CLI:
 # List the available tasks and arguments
 ./run.sh
 
-# Describe the options of the task with ID 1
-./run.sh -t 1
+# Show the worked example's available actions
+./run.sh -t 0
 
-# Execute action 'read' of task 1
-./run.sh -t 1 -a read
+# Store a number using the worked example
+./run.sh -t 0 -a store -d "123"
 
-# Execute action 'store' of task 1 with data "123"
-./run.sh -t 1 -a store -d "123"
+# Read it back
+./run.sh -t 0 -a read
 
-# Execute the same action with the reference solution
-./run.sh -t 1 -a store -d "123" --solution
+# Run the worked example's contract tests
+./run.sh --test --task 0
 
-# Test your implementation against the task contract
-./run.sh --test --task 1
+# Try Task 02's reference solution
+./run.sh -t 2 -a store -d "1,2,3" --solution
 
-# Test the reference solution against the same contract
-./run.sh --test --task 1 --solution
+# Test your Task 02 implementation against the task contract
+./run.sh --test --task 2
 ```
 
 Exercise and solution data are kept separately under `data/exercise/taskXX/` and `data/solution/taskXX/`.
@@ -58,7 +63,7 @@ Track your progress as you complete each task:
 
 | Task    | Status                                                                                                                                 | Description                         |
 | ------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| Task 01 | ![Task01](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/ivancea/hands-on-databases/gh-badges/task01-main.json) | Store and read a single number      |
+| [Task 00](docs/task00.md) | Worked example | Store and read a single number |
 | Task 02 | ![Task02](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/ivancea/hands-on-databases/gh-badges/task02-main.json) | Store and read an array of integers |
 
 ### Badge Legend
@@ -85,8 +90,6 @@ Each task is a separate module under `tasks/taskXX/`. To complete a task:
    The task will have full control over the given directory, and no other task will access it.
 4. Run the task actions with `./run.sh -t XX -a <action>` and its tests with `./run.sh --test --task XX`.
    Different actions may require different data inputs.
-
-**Example:** Task 01 is located at [tasks/task01/src/main/java/xyz/ivancea/handsondatabases/tasks/task01/Task01.java](tasks/task01/src/main/java/xyz/ivancea/handsondatabases/tasks/task01/Task01.java)
 
 ## Solutions
 

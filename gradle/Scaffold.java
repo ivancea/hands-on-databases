@@ -90,17 +90,13 @@ class Scaffold {
 
     private static int parseId(String id) {
         if (!id.matches("[0-9]+")) {
-            throw new IllegalArgumentException("Provide a positive task number (for example, -PtaskId=3).");
+            throw new IllegalArgumentException("Provide a non-negative task number (for example, -PtaskId=3).");
         }
         try {
-            int number = Integer.parseInt(id);
-            if (number > 0) {
-                return number;
-            }
+            return Integer.parseInt(id);
         } catch (NumberFormatException ignored) {
-            // Report out-of-range numbers the same way as other invalid IDs.
+            throw new IllegalArgumentException("Task number must be between 0 and " + Integer.MAX_VALUE + ".");
         }
-        throw new IllegalArgumentException("Task number must be between 1 and " + Integer.MAX_VALUE + ".");
     }
 
     private static void scaffoldTask(TaskName task, String title) throws IOException {

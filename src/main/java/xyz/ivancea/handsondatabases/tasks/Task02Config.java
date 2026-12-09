@@ -34,7 +34,12 @@ public class Task02Config implements TaskConfig<Task02Operations> {
 
     @Override
     public List<String> tips() {
-        return List.of("Use `fileHelper.write(fileName, StandardOpenOption.APPEND)` to append data to the end of the file");
+        return List.of(
+            "Check the methods and Javadoc in `FileHelper.java` to see how to read and write files in your task's storage directory.",
+            "Use `fileHelper.write(fileName, StandardOpenOption.APPEND)` to append without overwriting existing data.",
+            "If the file might not exist yet, pass `CREATE` as another argument: "
+                + "`fileHelper.write(fileName, StandardOpenOption.CREATE, StandardOpenOption.APPEND)`."
+        );
     }
 
     @Override

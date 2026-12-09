@@ -4,5 +4,5 @@
 
 Work through these exercises in order. See the [README](../README.md#running-the-application) for commands.
 
-- [Task 01 — Store and read a single number](task01.md)
+- [Task 00 — Store and read a single number (worked example)](task00.md)
 - [Task 02 — Store and read an array of integers](task02.md)
